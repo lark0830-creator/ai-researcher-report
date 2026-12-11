@@ -3,55 +3,176 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI 조사원 실습 결과물</title>
+<title>AI 조사원 실습: 국내 소규모·스페셜티 커피 로스팅 시장</title>
 <style>
-body{font-family:-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;max-width:760px;margin:40px auto;padding:0 20px;line-height:1.7;color:#222}
-h1{font-size:1.7rem}h2{border-bottom:1px solid #ddd;padding-bottom:4px;margin-top:2em}
-.box{background:#f6f6f6;border-radius:8px;padding:12px 16px}
-small{color:#777}
+:root{--ink:#1f1d1b;--muted:#6b645c;--line:#e4ddd4;--bg:#faf8f5;--accent:#7a4a2a;--ok:#2f7d4f;--warn:#b26a00;--bad:#b23b3b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;line-height:1.75}
+main{max-width:860px;margin:0 auto;padding:48px 22px 80px}
+header{border-bottom:2px solid var(--ink);padding-bottom:18px;margin-bottom:28px}
+h1{font-size:1.85rem;line-height:1.35;margin:0 0 8px}
+h2{font-size:1.35rem;margin:48px 0 12px;padding-top:12px;border-top:1px solid var(--line)}
+h3{font-size:1.08rem;margin:28px 0 8px;color:var(--accent)}
+.meta{color:var(--muted);font-size:.92rem}
+.tag{display:inline-block;font-size:.78rem;font-weight:600;padding:2px 9px;border-radius:99px;background:#efe6dc;color:var(--accent);margin-right:6px}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:16px 0}
+.stat{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.stat b{display:block;font-size:1.35rem;color:var(--accent)}
+.stat span{font-size:.85rem;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:.9rem;margin:12px 0;background:#fff}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
+th{background:#f3ede6}
+.ok{color:var(--ok);font-weight:700}.warn{color:var(--warn);font-weight:700}.bad{color:var(--bad);font-weight:700}
+a{color:var(--accent)}
+small,.note{color:var(--muted);font-size:.86rem}
+ol.flow{padding-left:20px}
+footer{margin-top:56px;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padding-top:14px}
 </style>
 </head>
 <body>
-<h1>AI 조사원 실습 결과물</h1>
-<p><small>작성: 김대호 · 2026년 12월</small></p>
+<main>
+<header>
+<span class="tag">AI 조사원 실습 과제</span>
+<h1>국내 소규모·스페셜티 커피 로스팅 시장 조사</h1>
+<div class="meta">작성: 김대호 · 조사 기간: 2022년 ~ 2026년 6월 · 작성일: 2026년 12월 11일</div>
+</header>
 
-<h2>조사원 1: 국내 커피 로스팅 시장 조사</h2>
-<p class="box"><b>요청:</b> 국내 커피 로스팅 업체와 시장의 규모, 성장 흐름, 최근 트렌드, 주요 브랜드를 조사해 줘.</p>
-
-<h3>핵심 요약</h3>
+<section>
+<h2 style="border-top:0;margin-top:0">과제 개요</h2>
+<div class="card">
+<p><b>목표:</b> AI 조사원 2명에게 역할을 나눠 주고, 한 명이 조사한 결과를 다른 한 명이 검증·보완하는 방식으로 신뢰도 높은 시장 조사 보고서를 만든다.</p>
+<p><b>조사 조건</b> (조사 시작 전 확정)</p>
 <ul>
-<li>국내 볶은 커피(원두) 시장은 <b>2024년 1조 3,225억 원</b>, 2018년부터 <b>연평균 15.8%</b> 성장했어요. 커피산업 전체(3조 7,359억 원, 연평균 5.2%)보다 약 세 배 빨라요.</li>
-<li>믹스커피는 줄고 원두는 늘며, 프리미엄 스페셜티와 저가 커피로 <b>양극화</b>되고 있어요.</li>
-<li>2025년 커피 수입량은 비슷했지만 <b>수입액은 35% 늘어 사상 최대</b>였어요.</li>
+<li>용도: 과제 제출용 상세 보고서</li>
+<li>범위: 소규모 로스터리·스페셜티 커피 중심 (대형 제조사는 비교용으로만 언급)</li>
+<li>기간: 2022년 ~ 2026년 6월</li>
+<li>항목: 시장 규모, 성장 흐름, 최근 트렌드, 주요 업체·브랜드</li>
+</ul>
+</div>
+<table>
+<tr><th style="width:22%">조사원</th><th>역할</th><th style="width:30%">결과물</th></tr>
+<tr><td><b>조사원 1</b><br><small>시장 조사</small></td><td>공개 기사·정부 자료를 검색해 시장 규모, 성장, 트렌드, 업체를 정리</td><td>아래 「조사원 1 보고서」</td></tr>
+<tr><td><b>조사원 2</b><br><small>검증·보완</small></td><td>조사원 1의 수치를 원문과 대조해 판정하고, 빠진 항목과 최신 자료(2026년 상반기)를 보완</td><td>아래 「조사원 2 검증 보고서」</td></tr>
+</table>
+</section>
+
+<section>
+<h2>핵심 요약</h2>
+<div class="grid">
+<div class="stat"><b>1조 3,225억 원</b><span>볶은 커피(원두) 시장, 2024년</span></div>
+<div class="stat"><b>연 15.8%</b><span>볶은 커피 연평균 성장률 (2018~2024)</span></div>
+<div class="stat"><b>1,660곳</b><span>커피 가공업체, 2023년 (처음 감소, -8%)</span></div>
+<div class="stat"><b>-17.7%</b><span>커피 수입량, 2026년 상반기 전년 대비</span></div>
+</div>
+<ul>
+<li><b>성장:</b> 커피 시장 전체(연 5.2%)보다 원두 시장(연 15.8%)이 세 배 빠르게 컸어요. 믹스커피는 줄고, 원두·스페셜티 소비가 늘었어요.</li>
+<li><b>양극화:</b> 스페셜티 프리미엄과 저가 커피가 함께 크는 구조예요.</li>
+<li><b>원가 충격:</b> 2025년 아라비카 생두 평균 가격이 57.4% 올랐고 수입액은 사상 최대였어요. 2026년 상반기에는 수입량이 2020년 이후 최저로 줄었어요.</li>
+<li><b>로스터리 쪽 변화:</b> 커피 가공업체 수가 처음 줄었고, 커피음료점 사업자 수도 2년째 감소 중이에요. 반면 테라로사 같은 대형 스페셜티 로스터리는 매출과 매장을 늘리고 있어요.</li>
+<li><b>새 수요:</b> 디카페인 수입이 4년 만에 두 배가 됐고, 2026년 상반기에도 21% 늘었어요.</li>
+</ul>
+</section>
+
+<section>
+<h2>조사원 1 보고서: 시장 조사</h2>
+
+<h3>1. 시장 규모와 성장 흐름</h3>
+<table>
+<tr><th>항목</th><th>수치</th><th>출처</th></tr>
+<tr><td>커피산업 전체</td><td>3조 7,359억 원 (2024년), 2018년 대비 +35.6%, 연평균 5.2%</td><td><a href="https://www.mafra.go.kr/bbs/home/792/578714/artclView.do">농식품부 보도자료</a> (2026.8.11)</td></tr>
+<tr><td>볶은 커피(원두)</td><td>1조 3,225억 원 (2024년), 연평균 15.8%</td><td>농식품부 보도자료</td></tr>
+<tr><td>조제커피(믹스 등)</td><td>같은 기간 연평균 0.5% 감소</td><td>농식품부 보도자료</td></tr>
+<tr><td>커피 가공업체</td><td>1,660곳 (2023년), 전년 대비 -8.0%, 처음 감소</td><td>농식품부 보도자료</td></tr>
+<tr><td>커피전문점</td><td>10만 6,452곳 (2023년), +5.7%. 외식업 7곳 중 1곳</td><td>농식품부 보도자료</td></tr>
+<tr><td>커피음료점 사업자</td><td>9만 3,542곳 (2026년 6월), 전년 동월 대비 -1.5%, 2년째 감소</td><td><a href="https://www.heraldk.com/article/2026082018073425874">헤럴드경제</a> (2026.8.20)</td></tr>
+<tr><td>1인당 커피 소비</td><td>연 405잔 (2023) → 416잔 (2024)</td><td><a href="https://www.koreabizreview.com/articles/kbr-analysis-kbr-special-reports-416-2026-20260813-4qn3">Korea Business Review</a> (유로모니터 인용)</td></tr>
+<tr><td>볶은 원두 수출</td><td>2025년 5월, 전년 동월 대비 +46.8%</td><td>농식품부 보도자료</td></tr>
+</table>
+
+<h3>2. 원가와 수입 흐름 (로스터리에 직접 영향)</h3>
+<table>
+<tr><th>시점</th><th>내용</th><th>출처</th></tr>
+<tr><td>2024년</td><td>커피 원료 수입 20만 4,841톤, 13억 7,090만 달러 (+5.8%)</td><td>농식품부 보도자료</td></tr>
+<tr><td>2025년</td><td>수입액 18억 6,100만 달러로 사상 최대 (+35%), 수입량 21만 5,792톤으로 전년과 비슷</td><td><a href="https://www.heraldk.com/article/2026012417502010407">헤럴드경제</a> (aT 인용, 2026.1.24)</td></tr>
+<tr><td>2025년</td><td>아라비카 국제가격 연평균 파운드당 3.7달러 (+57.4%). 11월 월평균 4달러를 넘어 사상 최고</td><td><a href="https://view.asiae.co.kr/en/article/2026072015190148052">아시아경제</a> (2026.7.20)</td></tr>
+<tr><td>2025년 10월</td><td>커피 소비자물가 전년 대비 +14.7%</td><td><a href="https://www.heraldk.com/article/2025110317234136420">헤럴드경제</a> (통계청 인용)</td></tr>
+<tr><td>2026년 상반기</td><td>수입량 8만 7,830톤 (-17.7%), 2020년 이후 최저. 수입액 7억 7,563만 달러 (-10.4%). 아라비카 평균 약 3달러/파운드로 내렸지만 원·달러 환율 평균은 1,484원으로 더 높아짐</td><td>아시아경제 (관세청 인용)</td></tr>
+</table>
+
+<h3>3. 최근 트렌드 (소규모·스페셜티 중심)</h3>
+<ul>
+<li><b>양극화:</b> 정부는 프리미엄 소비와 저가 커피가 동시에 크는 "이원화"를 공식 진단했어요. 한국은 해외 브랜드의 "테스트베드"로 평가돼요. <a href="https://www.mafra.go.kr/bbs/home/792/578714/artclView.do">농식품부</a></li>
+<li><b>원두 소비자의 고급화:</b> 품종과 로스팅 방식을 따지는 스페셜티 소비자가 늘고 있다고 정부 자료가 밝혔어요.</li>
+<li><b>원가 부담과 가격 인상:</b> 2025~2026년 대형·저가 브랜드가 잇따라 값을 올렸어요. 소형 카페의 원두 공급업체가 2025년 한 해에만 세 번 값을 올렸다는 사례도 보도됐어요. <a href="https://www.heraldk.com/article/2025110317234136420">헤럴드경제</a></li>
+<li><b>디카페인 확대:</b> 디카페인 수입량이 2021년 약 4,755톤에서 2025년 약 1만 40톤으로 늘었어요. 2026 서울커피엑스포 로스터리클럽 30곳 중 16곳이 디카페인 원두를 내놨어요. <a href="https://magazine.hankyung.com/job-joy/article/202605235495d">한경 매거진</a></li>
+<li><b>지속가능성:</b> 커피리브레는 공정무역 가격보다 약 50% 높게 생두를 사고, 2025년 3월 B Corp 인증을 받았어요. <a href="https://bizhankook.com/articles/30616.html">비즈한국</a></li>
+<li><b>대형 로스터리의 확장:</b> 스페셜티 로스터리도 백화점·복합몰로 매장을 넓히고 B2B 원두 유통을 키우고 있어요. (아래 테라로사 참고)</li>
 </ul>
 
-<h3>1. 시장 규모·성장</h3>
+<h3>4. 주요 업체·브랜드</h3>
+<table>
+<tr><th>업체</th><th>특징</th><th>출처</th></tr>
+<tr><td>테라로사 (학산)</td><td>2002년 강릉 시작. 2025년 매출 557억 원(+22.6%), 영업이익 31억 원. 매장 32개, 연내 5곳 이상 추가 계획. B2B 원두 유통이 수익 중심, 국내 코스트코 매출 1위. 사모펀드 UCK파트너스 보유</td><td><a href="https://www.heraldk.com/article/2026082018073425874">헤럴드경제</a>, <a href="https://www.newstopkorea.com/en-us/articles/42997">NewsTop</a></td></tr>
+<tr><td>커피리브레</td><td>2009년 설립, 스페셜티 1세대. 2025년 B Corp 인증</td><td><a href="https://bizhankook.com/articles/30616.html">비즈한국</a></td></tr>
+<tr><td>모모스커피 (부산)</td><td>한국 첫 월드바리스타챔피언 전주연 운영. 컵 오브 엑설런스 생두 중심</td><td><a href="https://the-edit.co.kr/81700">디에디트</a> (2025 카페쇼)</td></tr>
+<tr><td>나무사이로, 펠트커피, 매뉴팩트, 칼라스</td><td>스페셜티 로스터리. 펠트커피 10주년, 매뉴팩트는 연희 커피 페스티벌 운영</td><td>디에디트</td></tr>
+<tr><td>베르크, 히떼 (부산)</td><td>부산 로스터리, 히떼는 라이트 로스팅 중심</td><td>디에디트</td></tr>
+<tr><td>기미사, 유어홈커피, 뉴웨이브, 올웨이즈어거스트</td><td>WBC 심사위원·로스팅 챔피언 운영, 또는 싱글 오리진 라인업이 강한 로스터리</td><td>디에디트</td></tr>
+<tr><td><small>(비교) 폴바셋</small></td><td><small>매일유업 관계사 프리미엄 체인, 158개 매장</small></td><td><small>헤럴드경제</small></td></tr>
+</table>
+</section>
+
+<section>
+<h2>조사원 2 검증 보고서</h2>
+<p>조사원 1이 처음 낸 보고서(2026년 12월 5일)의 수치를 원문(농식품부 보도자료 등)과 하나씩 대조했어요. 위 조사원 1 보고서에는 이 검증 결과가 반영돼 있어요.</p>
+
+<h3>1. 수치 검증 결과</h3>
+<table>
+<tr><th>항목</th><th>처음 보고된 내용</th><th>원문 확인 결과</th><th>판정</th></tr>
+<tr><td>커피산업 전체 규모</td><td>3조 7,359억 원, 연 5.2%</td><td>농식품부 원문과 같음</td><td class="ok">일치</td></tr>
+<tr><td>볶은 커피 시장</td><td>1조 3,225억 원, 연 15.8%</td><td>농식품부 원문과 같음</td><td class="ok">일치</td></tr>
+<tr><td>커피 가공업체 수</td><td>1,660곳, -8%</td><td>농식품부 원문과 같음</td><td class="ok">일치</td></tr>
+<tr><td>커피전문점 수</td><td>10만 6,452곳</td><td>농식품부 원문과 같음</td><td class="ok">일치</td></tr>
+<tr><td>2024년 수입량</td><td>20만 841톤</td><td>원문은 <b>20만 4,841톤</b></td><td class="bad">오기 → 수정</td></tr>
+<tr><td>2024년 수입액</td><td>13.7억 달러</td><td>원문 13억 7,090만 달러 (헤럴드경제는 13억 7,800만 달러)</td><td class="ok">일치</td></tr>
+<tr><td>2025년 수입</td><td>21만 5,792톤, 18.6억 달러</td><td>aT 인용 기사와 같음. 다만 이 기사는 "전년보다 46톤 감소"라고 해서, 역산한 2024년 물량(약 21.6만 톤)이 농식품부 수치(20.5만 톤)와 맞지 않아요</td><td class="warn">집계 기준 차이 (원인 미확인)</td></tr>
+<tr><td>아라비카 가격 최고점</td><td>2025년 2월 파운드당 4.3달러 돌파, 사상 최고</td><td>다른 기사는 월평균 기준 2025년 11월에 4달러를 넘어 최고라고 해요. 2월 수치의 원문(KB Think)은 다시 확인하지 못했어요</td><td class="warn">부분 확인</td></tr>
+<tr><td>테라로사 매출</td><td>2024년 454억 원</td><td>같음. 2025년 실적 557억 원을 추가 (2월 기사의 "약 600억 원"은 연말 추정치였음)</td><td class="ok">일치 + 보완</td></tr>
+<tr><td>볶은 원두 수출</td><td>2025년 5월 +46.8%</td><td>농식품부 원문과 같음</td><td class="ok">일치</td></tr>
+<tr><td>동서식품·한국맥널티</td><td>주요 업체로 포함</td><td>수치는 출처와 같지만, 이번 범위(소규모·스페셜티)에서 벗어나 본문에서 제외</td><td class="warn">범위 조정</td></tr>
+</table>
+
+<h3>2. 보완한 내용</h3>
 <ul>
-<li>커피산업 전체: 3조 7,359억 원 (2024년, 2018년 대비 35.6% 증가) <a href="https://www.dt.co.kr/article/12077651">디지털타임스</a></li>
-<li>볶은 커피: 1조 3,225억 원 (연평균 15.8%), 조제커피는 연평균 0.5% 감소</li>
-<li>커피 가공업체: 1,660곳 (2023년, 처음으로 감소) <a href="https://www.koreatimes.co.kr/business/companies/20260811/koreas-coffee-market-diversifies-as-premium-budget-demand-grows">Korea Times</a></li>
-<li>커피전문점: 10만 6,452곳 (2023년, 5.7% 증가)</li>
-<li>커피 수입: 2024년 20만 841톤·13.7억 달러 → 2025년 21만 5,792톤·18.6억 달러 <a href="https://www.heraldk.com/article/2026012417502010407">헤럴드경제</a></li>
+<li>2026년 상반기 자료: 수입량 -17.7%, 생두 가격 하락과 환율 상승, 커피음료점 사업자 2년째 감소</li>
+<li>2025년 아라비카 연평균 가격(+57.4%)과 커피 소비자물가(+14.7%)</li>
+<li>디카페인 수요 급증과 2026 서울커피엑스포 로스터리 동향</li>
+<li>테라로사 2025년 실적과 매장 확장 계획, 커피리브레 B Corp 인증</li>
+<li>1인당 커피 소비량 (2023년 405잔 → 2024년 416잔)</li>
 </ul>
 
-<h3>2. 최근 트렌드</h3>
+<h3>3. 여전히 확인하지 못한 것</h3>
 <ul>
-<li><b>커피플레이션:</b> 아라비카 선물 2025년 2월 파운드당 4.3달러 돌파, 이후 주요 브랜드 가격 인상 <a href="https://kbthink.com/main/economy/issue_and_news/KB-reads-issue/2025/KB-reads-issue-250221.html">KB Think</a></li>
-<li><b>양극화:</b> 프리미엄 스페셜티와 저가 프랜차이즈가 함께 성장</li>
-<li><b>홈커피:</b> 캡슐 제품 출시, 다만 원두 성장률은 2020년 40.2% → 2023년 4.4%로 둔화 <a href="https://ibtomato.com/View.aspx?no=14675&type=1">IB토마토</a></li>
-<li><b>자체 로스팅 공장:</b> 투썸플레이스 음성 공장, 연간 약 1,900톤 생산 <a href="https://www.mt.co.kr/living/2026/07/23/2026072215114446832">머니투데이</a></li>
+<li>국내 <b>스페셜티 커피 시장 규모</b>의 공식 수치. 해외 리서치 회사 추정치는 있지만 근거를 확인할 수 없어 쓰지 않았어요.</li>
+<li><b>소형 로스터리 수</b>. 가공업체 1,660곳에 카페형 소형 로스터리가 얼마나 포함되는지는 모르겠어요.</li>
+<li>모모스커피·커피리브레 등 <b>개별 로스터리 매출</b>. 공개 자료가 유료 데이터베이스에만 있었어요.</li>
+<li>업체별 <b>시장 점유율</b>.</li>
 </ul>
+</section>
 
-<h3>3. 주요 업체·브랜드</h3>
-<ul>
-<li>동서식품(맥심·카누): 2024년 매출 1조 7,909억 원 <a href="https://www.ceoscoredaily.com/page/view/2025092215154319219">CEO스코어데일리</a></li>
-<li>한국맥널티: 2025년 매출 963억 원, 영업적자 11억 원 <a href="https://dealsite.co.kr/articles/158911">딜사이트</a></li>
-<li>테라로사(학산): 2024년 매출 454억 원, B2B 원두 유통 중심 <a href="https://www.newstopkorea.com/en-us/articles/42997">NewsTop</a></li>
-<li>스페셜티 로스터리: 커피리브레, 모모스커피, 나무사이로, 매뉴팩트, 펠트커피, 칼라스 등 <a href="https://the-edit.co.kr/81700">디에디트</a></li>
-</ul>
-<p><small>확인 불가: 업체별 시장점유율, 소형 로스터리 포함 전체 업체 수, 스페셜티 로스터리 개별 매출</small></p>
+<section>
+<h2>협업 과정에서 배운 점</h2>
+<ol class="flow">
+<li><b>조사 전 질문:</b> 용도·범위·기간·깊이를 먼저 정하니 대형 제조사 정보가 빠지고 스페셜티 중심으로 좁혀졌어요.</li>
+<li><b>원문 대조의 가치:</b> 검증 단계에서 수입량 오기 1건, 출처마다 다른 수치 2건을 찾았어요. 기사 인용만으로는 놓칠 수 있는 부분이에요.</li>
+<li><b>한계 명시:</b> 찾지 못한 수치는 추정하지 않고 "확인하지 못한 것"으로 남겼어요.</li>
+</ol>
+</section>
 
-<h2>조사원 2</h2>
-<p><i>(내용 입력 예정)</i></p>
+<footer>
+이 페이지의 조사·검증은 AI 조사원(Claude)이 공개 자료를 바탕으로 수행했고, 각 수치 옆에 출처를 달았어요. 수치는 출처의 표기를 따랐어요.
+</footer>
+</main>
 </body>
 </html>
