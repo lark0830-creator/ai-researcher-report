@@ -28,6 +28,24 @@ a{color:var(--accent)}
 small,.note{color:var(--muted);font-size:.86rem}
 ol.flow{padding-left:20px}
 footer{margin-top:56px;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padding-top:14px}
+.viz-root,#chart-report{--surface-1:#ffffff;--text-primary:#191919;--text-secondary:#666666;--series-1:#257de0;--rest:#c2c2c2;--grid:#e7e7e7;--axis:#c2c2c2;--good:#0aac23;--warning:#fbb315;--critical:#dc3c3d}
+.viz{background:var(--surface-1);border:1px solid var(--line);border-radius:10px;padding:16px 18px 10px;margin:18px 0}
+.viz .vt{font-weight:700;font-size:1rem;color:var(--text-primary)}
+.viz .vs{font-size:.86rem;color:var(--text-secondary);margin:2px 0 8px}
+.viz svg{display:block;width:100%;height:auto;overflow:visible}
+.viz svg text{font-family:inherit;font-size:12px;fill:var(--text-secondary)}
+.viz svg text.val{fill:var(--text-primary);font-weight:600}
+.viz svg .hit{fill:transparent;cursor:default}
+.viz svg .mark{transition:opacity .12s}
+.viz svg g.bar:hover .mark{opacity:.8}
+.viz details{font-size:.85rem;color:var(--text-secondary);margin-top:4px}
+.viz details table{font-size:.85rem}
+.viz td.num{text-align:right;font-variant-numeric:tabular-nums}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.82rem;color:var(--text-secondary);margin:4px 0 6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.flagkey{display:inline-block;width:22px;height:11px;border-radius:2px;vertical-align:-1px;background:repeating-linear-gradient(45deg,#257de0 0 3px,#a8cdf6 3px 6px)}
+#viz-tip{position:fixed;pointer-events:none;background:#191919;color:#efefef;font-size:.8rem;line-height:1.5;padding:7px 10px;border-radius:6px;max-width:280px;opacity:0;transition:opacity .1s;z-index:10}
+#viz-tip b{color:#fff}
 </style>
 </head>
 <body>
@@ -170,9 +188,119 @@ footer{margin-top:56px;color:var(--muted);font-size:.85rem;border-top:1px solid 
 </ol>
 </section>
 
+<section id="chart-report">
+<h2>차트가 담긴 리포트 만들기</h2>
+<p>위 보고서에서 <b>원문으로 확인한 수치만</b> 골라 차트로 다시 정리했어요. 출처마다 값이 다르거나 일부만 확인된 수치는 <span class="flagkey"></span> 빗금과 ⚠ 표시로 구분했어요. 막대에 마우스를 올리면 출처가 보이고, 각 차트 아래 「표로 보기」에서 숫자를 그대로 확인할 수 있어요.</p>
+
+<div class="viz" id="c-growth" data-title="1. 연평균 성장률 비교 (2018~2024)" data-sub="원두 시장이 커피산업 전체보다 세 배 빠르게 성장했어요. 단위: %"></div>
+<div class="viz" id="c-share" data-title="2. 2024년 커피산업 3조 7,359억 원 중 볶은 커피 비중" data-sub="볶은 커피가 약 35%를 차지해요. 단위: 억 원"></div>
+<div class="viz" id="c-arabica" data-title="3. 아라비카 생두 국제가격 (연평균)" data-sub="2025년에 2020년의 세 배 넘게 올랐다가 2026년 상반기에 내렸어요. 단위: 달러/파운드"></div>
+<div class="viz" id="c-h1import" data-title="4. 상반기 커피 수입량" data-sub="2026년 상반기는 전년보다 17.7% 줄어 2020년 이후 최저예요. 2022~2024년 상반기 수치는 확인하지 못해 비워 뒀어요. 단위: 톤"></div>
+<div class="viz" id="c-importval" data-title="5. 연간 커피 수입액" data-sub="2025년 사상 최대. 두 해의 출처가 달라 2025년 막대에 표시했어요. 단위: 억 달러"></div>
+<div class="viz" id="c-decaf" data-title="6. 디카페인 커피 수입량" data-sub="4년 만에 약 2.1배가 됐어요. 단위: 톤"></div>
+<div class="viz" id="c-terarosa" data-title="7. 테라로사(학산) 매출" data-sub="대형 스페셜티 로스터리는 1년 새 22.6% 성장했어요. 단위: 억 원"></div>
+<div class="viz" id="c-verify" data-title="8. 조사원 2 검증 결과 (수치 11개)" data-sub="처음 보고서 수치 대부분이 원문과 일치했고, 1건을 고쳤어요. 단위: 건"></div>
+<div id="viz-tip" role="tooltip"></div>
+</section>
+
 <footer>
 이 페이지의 조사·검증은 AI 조사원(Claude)이 공개 자료를 바탕으로 수행했고, 각 수치 옆에 출처를 달았어요. 수치는 출처의 표기를 따랐어요.
 </footer>
 </main>
+<script>
+(function(){
+const NS='http://www.w3.org/2000/svg';
+const tip=document.getElementById('viz-tip');
+const fmt=(v,d)=>v.toLocaleString('ko-KR',{maximumFractionDigits:d??1});
+function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+function showTip(ev,html){tip.innerHTML=html;tip.style.opacity=1;const x=Math.min(ev.clientX+14,innerWidth-300);tip.style.left=x+'px';tip.style.top=(ev.clientY+14)+'px'}
+function hideTip(){tip.style.opacity=0}
+function rr(x,y,w,h,r,dir){ // rounded at data end only
+  r=Math.min(r,Math.abs(dir==='h'?w:h)/2);
+  if(dir==='h'){ if(w>=0) return `M${x},${y}h${w-r}a${r},${r} 0 0 1 ${r},${r}v${h-2*r}a${r},${r} 0 0 1 -${r},${r}h-${w-r}z`;
+    w=-w; return `M${x},${y}h-${w-r}a${r},${r} 0 0 0 -${r},${r}v${h-2*r}a${r},${r} 0 0 0 ${r},${r}h${w-r}z`; }
+  return `M${x},${y+h}v-${h-r}a${r},${r} 0 0 1 ${r},-${r}h${w-2*r}a${r},${r} 0 0 1 ${r},${r}v${h-r}z`;
+}
+function head(box){const c=document.getElementById(box.id);c.innerHTML=`<div class="vt">${c.dataset.title}</div><div class="vs">${c.dataset.sub}</div>`;return c}
+function defs(svg,id){const d=el('defs',{},svg);const p=el('pattern',{id,width:6,height:6,patternUnits:'userSpaceOnUse',patternTransform:'rotate(45)'},d);el('rect',{width:6,height:6,fill:'#a8cdf6'},p);el('rect',{width:3,height:6,fill:'#257de0'},p)}
+function table(c,rows,unit){const d=document.createElement('details');d.innerHTML=`<summary>표로 보기</summary><table><tr><th>항목</th><th>값 (${unit})</th><th>출처·비고</th></tr>${rows.map(r=>`<tr><td>${r.label}</td><td class="num">${r.text||fmt(r.value)}</td><td>${r.note}</td></tr>`).join('')}</table>`;c.appendChild(d)}
+function bind(g,r,unit){g.addEventListener('mousemove',e=>showTip(e,`<b>${r.label}</b><br>${r.text||fmt(r.value)} ${unit}${r.flag?' ⚠':''}<br>${r.note}`));g.addEventListener('mouseleave',hideTip)}
+
+// horizontal bars (supports negatives, status colors)
+function hbars(id,rows,unit,o={}){
+  const c=head({id}),W=640,lw=o.lw||130,rowH=40,H=rows.length*rowH+24,pr=70;
+  const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':c.dataset.title},c);defs(svg,id+'-hatch');
+  const vals=rows.map(r=>r.value),mx=Math.max(0,...vals),mn=Math.min(0,...vals);
+  const pw=W-lw-pr,sx=v=>lw+(v-mn)/(mx-mn)*pw,x0=sx(0);
+  (o.ticks||[]).forEach(t=>{el('line',{x1:sx(t),x2:sx(t),y1:4,y2:H-20,stroke:'var(--grid)'},svg);const tx=el('text',{x:sx(t),y:H-4,'text-anchor':'middle'},svg);tx.textContent=fmt(t)});
+  rows.forEach((r,i)=>{const y=8+i*rowH,bh=22,g=el('g',{class:'bar'},svg);
+    const lab=el('text',{x:lw-10,y:y+bh/2+4,'text-anchor':'end'},g);lab.textContent=(r.icon?r.icon+' ':'')+r.label;lab.style.fill='var(--text-primary)';
+    const w=sx(r.value)-x0;const fill=r.flag?`url(#${id}-hatch)`:(r.color||'var(--series-1)');
+    el('path',{d:rr(x0,y,w,bh,4,'h'),fill,class:'mark'},g);
+    const v=el('text',{x:w>=0?x0+w+6:x0+6,y:y+bh/2+4,'text-anchor':'start',class:'val'},g);v.textContent=(r.text||fmt(r.value))+(r.flag?' ⚠':'');
+    el('rect',{x:0,y:y-6,width:W,height:rowH,class:'hit'},g);bind(g,r,unit);});
+  el('line',{x1:x0,x2:x0,y1:2,y2:H-20,stroke:'var(--axis)'},svg);
+  table(c,rows,unit);
+}
+// columns
+function cols(id,rows,unit,o={}){
+  const c=head({id}),W=640,H=200,pl=12,pb=26,pt=22,n=rows.length,band=(W-pl*2)/n,bw=Math.min(24*2,band*0.4);
+  const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':c.dataset.title},c);defs(svg,id+'-hatch');
+  const mx=Math.max(...rows.filter(r=>r.value!=null).map(r=>r.value))*1.08,sy=v=>H-pb-(v/mx)*(H-pb-pt);
+  rows.forEach((r,i)=>{const cx=pl+band*i+band/2,g=el('g',{class:'bar'},svg);
+    const lab=el('text',{x:cx,y:H-6,'text-anchor':'middle'},g);lab.textContent=r.label;
+    if(r.value==null){const t=el('text',{x:cx,y:H-pb-8,'text-anchor':'middle'},g);t.textContent='자료 없음';return}
+    const y=sy(r.value);el('path',{d:rr(cx-bw/2,y,bw,H-pb-y,4,'v'),fill:r.flag?`url(#${id}-hatch)`:'var(--series-1)',class:'mark'},g);
+    const v=el('text',{x:cx,y:y-7,'text-anchor':'middle',class:'val'},g);v.textContent=(r.text||fmt(r.value))+(r.flag?' ⚠':'');
+    el('rect',{x:cx-band/2,y:pt-20,width:band,height:H-pt,class:'hit'},g);bind(g,r,unit);});
+  el('line',{x1:pl,x2:W-pl,y1:H-pb,y2:H-pb,stroke:'var(--axis)'},svg);
+  table(c,rows.filter(r=>r.value!=null),unit);
+}
+// single 100% stacked bar, two parts
+function share(id,parts,unit){
+  const c=head({id}),W=640,H=64,tot=parts.reduce((a,p)=>a+p.value,0);
+  const lg=document.createElement('div');lg.className='legend';lg.innerHTML=parts.map(p=>`<span><i style="background:${p.color}"></i>${p.label}</span>`).join('');c.appendChild(lg);
+  const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':c.dataset.title},c);let x=0;
+  parts.forEach((p,i)=>{const w=p.value/tot*W-(i<parts.length-1?2:0),g=el('g',{class:'bar'},svg);
+    el('rect',{x,y:4,width:w,height:24,rx:i===parts.length-1?4:0,fill:p.color,class:'mark'},g);
+    if(i===0)el('rect',{x,y:4,width:6,height:24,fill:p.color},g);
+    const t=el('text',{x:x+w/2,y:50,'text-anchor':'middle',class:'val'},g);t.textContent=`${fmt(p.value,0)}억 원 (${(p.value/tot*100).toFixed(1)}%)`;
+    el('rect',{x,y:0,width:w,height:H,class:'hit'},g);bind(g,p,unit);x+=w+2;});
+  table(c,parts,unit);
+}
+
+hbars('c-growth',[
+ {label:'볶은 커피(원두)',value:15.8,text:'15.8%',note:'농식품부 보도자료 (2026.8.11)'},
+ {label:'커피산업 전체',value:5.2,text:'5.2%',note:'농식품부 보도자료 (2026.8.11)'},
+ {label:'조제커피(믹스 등)',value:-0.5,text:'-0.5%',note:'농식품부 보도자료 (2026.8.11)'}],'%',{ticks:[0,5,10,15]});
+share('c-share',[
+ {label:'볶은 커피',value:13225,color:'var(--series-1)',text:'13,225',note:'농식품부 보도자료'},
+ {label:'그 외 (계산값)',value:24134,color:'var(--rest)',text:'24,134',note:'3조 7,359억 원에서 볶은 커피를 뺀 계산값'}],'억 원');
+cols('c-arabica',[
+ {label:'2020년',value:1.1,note:'아시아경제 (2026.7.20)'},
+ {label:'2025년',value:3.7,note:'아시아경제, 전년 대비 +57.4%'},
+ {label:'2026년 상반기',value:3.0,text:'약 3.0',note:'아시아경제, "약 3달러"로 보도'}],'달러/파운드');
+cols('c-h1import',[
+ {label:'2020',value:84902,note:'아시아경제 (관세청 인용)'},
+ {label:'2021',value:94843,note:'아시아경제 (관세청 인용)'},
+ {label:'2022',value:null},{label:'2023',value:null},{label:'2024',value:null},
+ {label:'2025',value:106698,note:'아시아경제, 상반기 사상 최대'},
+ {label:'2026',value:87830,note:'아시아경제, 전년 대비 -17.7%'}],'톤');
+cols('c-importval',[
+ {label:'2024년',value:13.7,text:'13.7',note:'농식품부 13억 7,090만 달러 (헤럴드경제는 13억 7,800만 달러)'},
+ {label:'2025년',value:18.6,text:'18.6',flag:true,note:'헤럴드경제(aT 인용). 2024년과 출처가 달라 집계 기준 차이 가능성'}],'억 달러');
+cols('c-decaf',[
+ {label:'2021년',value:4755,text:'약 4,755',note:'한경 매거진 (관세청 인용)'},
+ {label:'2025년',value:10040,text:'약 10,040',note:'한경 매거진, 사상 최대'}],'톤');
+cols('c-terarosa',[
+ {label:'2024년',value:454,note:'헤럴드경제·NewsTop'},
+ {label:'2025년',value:557,note:'헤럴드경제 (2026.8.20), +22.6%'}],'억 원');
+hbars('c-verify',[
+ {label:'일치',icon:'✓',value:7,text:'7',color:'var(--good)',note:'전체 규모, 볶은 커피, 가공업체, 전문점, 2024 수입액, 테라로사, 원두 수출'},
+ {label:'주의',icon:'⚠',value:3,text:'3',color:'var(--warning)',note:'2025 수입(기준 차이), 아라비카 최고점(부분 확인), 대형 제조사(범위 조정)'},
+ {label:'오기 수정',icon:'✕',value:1,text:'1',color:'var(--critical)',note:'2024 수입량 20만 841톤 → 20만 4,841톤'}],'건',{lw:110,ticks:[0,2,4,6,8]});
+})();
+</script>
+
 </body>
 </html>
